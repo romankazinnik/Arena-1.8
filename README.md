@@ -1,4 +1,4 @@
-# Arena 1.7.0
+# Arena 1.8.0 (built on 1.7.0)
 
 **New:** the independent Auditor can execute stress jobs on binary and multiclass tabular and text classification. See [stress-job guide](arena-kaggle-agentic-competitor/docs/STRESS_TESTS.md).
 
