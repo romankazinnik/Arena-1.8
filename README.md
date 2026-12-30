@@ -1,5 +1,28 @@
 # Arena 1.8.0 (built on 1.7.0)
 
+## Quick start — six commands
+
+```bash
+git clone https://github.com/romankazinnik/Arena-1.8.git
+cd Arena-1.8
+```
+
+```bash
+./arena setup
+./arena doctor
+./arena kickoff demo
+./arena list
+./arena kickoff synthetic-fraud
+./arena status synthetic-fraud
+```
+
+Run these from the repository root. Python 3.10+ and Bash are required, and you approve an execution plan when prompted.
+
+- The first three commands install and test Arena. The `demo` run trains CPU models on synthetic data and needs no Kaggle or AI account. A successful run shows `status: PASS` and `independent_replay: true`.
+- The last two start and monitor a real AI-assisted run, which needs an authenticated agent CLI or cloud session.
+- If executable permissions are lost when unzipping, run `bash arena` in place of `./arena`.
+
+
 ## Results
 
 Arena 1.8.0 reran the three text competitions end to end on a single RTX 3080 (10 GB) and submitted the selected models to Kaggle. Scores are from the Kaggle public leaderboards on December 29, 2026.
