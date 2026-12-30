@@ -1,5 +1,39 @@
 # Arena 1.8.0 (built on 1.7.0)
 
+## Results
+
+Arena 1.8.0 reran the three text competitions end to end on a single RTX 3080 (10 GB) and submitted the selected models to Kaggle. Scores are from the Kaggle public leaderboards on December 29, 2026.
+
+| Competition | Metric | Arena 1.6 | Arena 1.8 | Leader | Estimated top % |
+|---|---|---|---|---|---|
+| Contradictory, My Dear Watson | Accuracy | 0.82617 | **0.92954** | 1.00000 | 14.0% (rank 19 of 136) |
+| Name That LLM | Balanced accuracy | 0.34500 | **0.54100** | 0.86700 | 68.7% |
+| LLM Classification Finetuning | Log loss (lower is better) | not submitted | **0.91379** | 0.79954 | 30.8% (rank 159 of 517) |
+
+![Arena results](docs/arena_results.png)
+
+What changed since 1.6:
+
+- Larger models on a 10 GB GPU: 4-bit loading, gradient checkpointing and frozen embeddings, with a readiness trial that halves the batch until the model fits.
+- Neural models from the first round, longer time limits, more rounds, and blending across model families.
+- Task-pretrained checkpoints and public external data, used for training only.
+- A headless autopilot, so a full competition runs unattended.
+
+How the three models were built:
+
+- **Watson:** a blend of two NLI-pretrained multilingual encoders and a Qwen3-8B LoRA classifier.
+- **Name That LLM:** a Qwen3-8B LoRA classifier trained first on a public pool of labelled passages, then on the competition data.
+- **LLM Classification Finetuning:** a Qwen3-8B LoRA model reading both responses in 768 tokens, averaged over both response orders.
+
+Notes on reading these numbers:
+
+- Every test row is predicted independently. Leaderboard techniques that use the test set as a whole were not used.
+- The Watson score is likely inflated: part of the competition data overlaps with public NLI sets that the pretrained checkpoints were trained on.
+- Arena's own hold-out predicted the leaderboard closely: 0.929 vs 0.92954, 0.574 vs 0.541, and 0.909 vs 0.91379.
+
+See `RELEASE_NOTES_1.8.0.md` for the patch list.
+
+
 **New:** the independent Auditor can execute stress jobs on binary and multiclass tabular and text classification. See [stress-job guide](arena-kaggle-agentic-competitor/docs/STRESS_TESTS.md).
 
 **A small AI data-science team, with an independent verifier and an adversarial research role.**
