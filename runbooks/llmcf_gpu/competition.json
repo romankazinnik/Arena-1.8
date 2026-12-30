@@ -1,0 +1,39 @@
+{
+  "name": "llmcf_gpu",
+  "slug": "llm-classification-finetuning",
+  "adapter": "llm-classification-finetuning_adapter.py",
+  "notebook_output": "submission.csv",
+  "notebook_columns": null,
+  "models": [
+    [
+      "small_llm",
+      "Qwen3-0.6B-Base",
+      "Qwen/Qwen3-0.6B-Base"
+    ]
+  ],
+  "header": "id,winner_model_a,winner_model_b,winner_tie",
+  "max_submissions": 8,
+  "per_day": 3,
+  "train_required": [
+    "id",
+    "prompt",
+    "response_a",
+    "response_b",
+    "winner_model_a",
+    "winner_model_b",
+    "winner_tie",
+    "model_a",
+    "model_b"
+  ],
+  "test_required": [
+    "id",
+    "prompt",
+    "response_a",
+    "response_b"
+  ],
+  "local": false,
+  "metric": "neg_log_loss",
+  "holdout": "profile-guided",
+  "max_rounds": 6,
+  "domain_stress_tests": true
+}

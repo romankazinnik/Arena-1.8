@@ -1,0 +1,68 @@
+{
+  "name": "watson_nli",
+  "slug": "contradictory-my-dear-watson",
+  "adapter": "contradictory-my-dear-watson_adapter.py",
+  "notebook_output": null,
+  "notebook_columns": null,
+  "models": [
+    [
+      "encoder",
+      "xlm-roberta-large-xnli",
+      "joeddav/xlm-roberta-large-xnli"
+    ],
+    [
+      "encoder",
+      "mdeberta-v3-base-xnli",
+      "MoritzLaurer/mDeBERTa-v3-base-xnli-multilingual-nli-2mil7"
+    ],
+    [
+      "encoder",
+      "mdeberta-v3-base",
+      "microsoft/mdeberta-v3-base"
+    ],
+    [
+      "encoder",
+      "xlm-roberta-large",
+      "FacebookAI/xlm-roberta-large"
+    ],
+    [
+      "small_llm",
+      "Qwen3-0.6B-Base",
+      "Qwen/Qwen3-0.6B-Base"
+    ],
+    [
+      "small_llm",
+      "Qwen3-1.7B-Base",
+      "Qwen/Qwen3-1.7B-Base"
+    ],
+    [
+      "small_llm",
+      "Qwen3-4B-Base",
+      "Qwen/Qwen3-4B-Base"
+    ],
+    [
+      "small_llm",
+      "Qwen3-8B-Base",
+      "Qwen/Qwen3-8B-Base"
+    ]
+  ],
+  "header": "id,prediction",
+  "max_submissions": 8,
+  "per_day": 3,
+  "train_required": [
+    "id",
+    "premise",
+    "hypothesis",
+    "label"
+  ],
+  "test_required": [
+    "id",
+    "premise",
+    "hypothesis"
+  ],
+  "local": false,
+  "metric": "accuracy",
+  "holdout": "profile-guided",
+  "max_rounds": 5,
+  "domain_stress_tests": false
+}

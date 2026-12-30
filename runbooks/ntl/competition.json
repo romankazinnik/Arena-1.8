@@ -1,0 +1,67 @@
+{
+  "name": "ntl",
+  "slug": "name-that-llm",
+  "adapter": null,
+  "notebook_output": "submission.parquet",
+  "notebook_columns": "id,model",
+  "models": [
+    [
+      "encoder",
+      "deberta-v3-base",
+      "microsoft/deberta-v3-base"
+    ],
+    [
+      "encoder",
+      "deberta-v3-large",
+      "microsoft/deberta-v3-large"
+    ],
+    [
+      "small_llm",
+      "Qwen3-0.6B-Base",
+      "Qwen/Qwen3-0.6B-Base"
+    ],
+    [
+      "small_llm",
+      "Qwen3-1.7B-Base",
+      "Qwen/Qwen3-1.7B-Base"
+    ],
+    [
+      "small_llm",
+      "Qwen3-4B-Base",
+      "Qwen/Qwen3-4B-Base"
+    ],
+    [
+      "small_llm",
+      "Qwen3-8B-Base",
+      "Qwen/Qwen3-8B-Base"
+    ]
+  ],
+  "header": "id,model",
+  "max_submissions": 8,
+  "per_day": 3,
+  "train_required": [
+    "id",
+    "text",
+    "model",
+    "prompt_id"
+  ],
+  "test_required": [
+    "id",
+    "text"
+  ],
+  "local": false,
+  "metric": "balanced_accuracy",
+  "holdout": "grouped by prompt, 20%",
+  "max_rounds": 5,
+  "domain_stress_tests": false,
+  "text": {
+    "rungs": {
+      "small_llm": {
+        "train_minutes": 720
+      }
+    }
+  },
+  "limits": {
+    "external_data": true
+  }
+}
